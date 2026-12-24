@@ -1,0 +1,3 @@
+# Only needed for live runs that send traces to Sentry.
+# The agent, stub model, scenario runner, and tests run on the stdlib alone.
+sentry-sdk>=3.0
