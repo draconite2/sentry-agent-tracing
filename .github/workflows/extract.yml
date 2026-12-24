@@ -1,0 +1,11 @@
+name: extract-publish
+on: push
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract tarball to repo root
+        run: if [ ! -f sentry-agent-tracing-publish.tar.gz ]; then echo nothing; exit 0; fi; mkdir -p /tmp/x; tar -xzf sentry-agent-tracing-publish.tar.gz -C /tmp/x; ls -la /tmp/x; count=$(find /tmp/x -mindepth 1 -maxdepth 1 | wc -l); if [ "$count" -eq 1 ] && [ -d "$(find /tmp/x -mindepth 1 -maxdepth 1)" ]; then src="$(find /tmp/x -mindepth 1 -maxdepth 1)"; else src=/tmp/x; fi; cp -a "$src"/. ./; rm -f sentry-agent-tracing-publish.tar.gz .github/workflows/extract.yml DEV-POST-FINAL.md; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git status --short; git commit -m "Add complete assets"; git push
